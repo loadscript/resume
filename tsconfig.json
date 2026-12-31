@@ -1,0 +1,18 @@
+{
+    "compilerOptions": {
+        "module": "ESNext",
+        "target": "ESNext",
+        "moduleResolution": "bundler",
+        "jsx": "react-jsx",
+        "skipLibCheck": true,
+        "allowJs": true,
+        "experimentalDecorators": true,
+        "noEmit": true,
+        "esModuleInterop": true,
+        "strict": true,
+        "lib": ["decorators", "dom", "es2021"],
+        "types": ["node", "vite/client", "vitest/globals"]
+    },
+    "exclude": ["node_modules", "Temp", "dist", "coverage", "vitest.setup.ts"],
+    "include": ["*.ts", "*.tsx", "src/**/*.ts", "src/**/*.tsx"]
+}

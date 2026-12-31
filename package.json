@@ -1,0 +1,75 @@
+{
+    "name": "@loadscript/resume",
+    "version": "1.0.0",
+    "description": "React resume templates and GitHub Pages demo for the Loadscript toolchain.",
+    "type": "module",
+    "main": "./src/index.ts",
+    "module": "./src/index.ts",
+    "types": "./src/index.ts",
+    "exports": {
+        ".": {
+            "types": "./src/index.ts",
+            "default": "./src/index.ts"
+        },
+        "./package.json": "./package.json"
+    },
+    "files": [
+        "src",
+        "!src/main.tsx",
+        "!src/**/*.test.ts",
+        "!src/**/*.test.tsx",
+        "!src/**/*.spec.ts",
+        "!src/**/*.spec.tsx",
+        "!src/**/*.stories.tsx",
+        "!src/**/__snapshots__/**"
+    ],
+    "engines": {
+        "node": ">=18"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/loadscript/resume.git"
+    },
+    "homepage": "https://github.com/loadscript/resume#readme",
+    "bugs": {
+        "url": "https://github.com/loadscript/resume/issues"
+    },
+    "publishConfig": {
+        "access": "public",
+        "registry": "https://registry.npmjs.org"
+    },
+    "scripts": {
+        "dev": "vite",
+        "build": "vite build",
+        "preview": "vite preview",
+        "test": "vitest run",
+        "typecheck": "tsc --noEmit"
+    },
+    "author": "NQQT",
+    "license": "ISC",
+    "dependencies": {
+        "@common/profile": "*",
+        "@emotion/react": "^11.14.0",
+        "@emotion/styled": "^11.14.0",
+        "@mui/material": "^9.4.0",
+        "@presource/react": "*",
+        "@rightless/icons": "*",
+        "react": "^18.2.0",
+        "react-dom": "^18.2.0"
+    },
+    "devDependencies": {
+        "@presource/test": "*",
+        "@reloaded/headless": "*",
+        "@storybook/react": "^10.0.0",
+        "@testing-library/dom": "^10.4.1",
+        "@testing-library/react": "^16.3.2",
+        "@types/node": "^25.9.1",
+        "@types/react": "^18.2.0",
+        "@types/react-dom": "^18.2.0",
+        "@vitejs/plugin-react": "^6.0.1",
+        "happy-dom": "^21.0.4",
+        "typescript": "^6.0.0",
+        "vite": "^8.0.8",
+        "vitest": "^4.1.4"
+    }
+}

@@ -1,0 +1,75 @@
+name: CI
+
+on:
+    push:
+        branches: [main]
+    pull_request:
+    workflow_dispatch:
+
+permissions:
+    contents: read
+    pages: write
+    id-token: write
+
+jobs:
+    build:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout resume
+              uses: actions/checkout@v5
+
+            - name: Setup Node
+              uses: actions/setup-node@v5
+              with:
+                  node-version: 24
+
+            # @common/profile is workspace-only and is not published to npm.
+            - name: Checkout noobscript profile sources
+              uses: actions/checkout@v5
+              with:
+                  repository: NQQT/noobscript
+                  path: .deps/noobscript
+                  fetch-depth: 1
+
+            - name: Link workspace-only profile dependency
+              run: npm pkg set 'dependencies.@common/profile=file:.deps/noobscript/common/profile'
+
+            - name: Setup Yarn 1
+              run: npm install --global yarn@1.22.22
+
+            - name: Install dependencies
+              run: yarn install --non-interactive
+
+            - name: Typecheck
+              run: yarn typecheck
+
+            - name: Test
+              run: yarn test
+
+            - name: Build resume
+              run: yarn build
+
+            - name: Configure GitHub Pages
+              if: github.ref == 'refs/heads/main'
+              uses: actions/configure-pages@v5
+
+            - name: Upload GitHub Pages artifact
+              if: github.ref == 'refs/heads/main'
+              uses: actions/upload-pages-artifact@v3
+              with:
+                  path: dist
+
+    deploy:
+        if: github.ref == 'refs/heads/main'
+        runs-on: ubuntu-latest
+        needs: build
+        concurrency:
+            group: pages
+            cancel-in-progress: true
+        environment:
+            name: github-pages
+            url: ${{ steps.deployment.outputs.page_url }}
+        steps:
+            - name: Deploy to GitHub Pages
+              id: deployment
+              uses: actions/deploy-pages@v4
