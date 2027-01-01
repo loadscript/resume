@@ -1,6 +1,6 @@
 import React from 'react';
 import { cleanup, render } from '@testing-library/react';
-import { ResumeJaneDoeSoftwareEngineer } from '@common/profile';
+import { ResumeJaneDoeSoftwareEngineer } from './profile/standard';
 import {
     DEFAULT_RESUME_TEMPLATE_ID,
     RESUME_TEMPLATES,

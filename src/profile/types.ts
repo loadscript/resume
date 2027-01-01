@@ -1,4 +1,4 @@
-import type { StandardResumeProfile } from '@common/profile';
+import type { StandardResumeProfile } from './standard';
 
 // JSON hobbies replace React icon nodes with keys understood by ./icons.
 export type ResumeHobbyJson = {

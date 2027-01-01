@@ -1,12 +1,12 @@
 import React from 'react';
 import { GlobeIcon, MailIcon, MapPinIcon, PhoneIcon } from '@rightless/icons';
 import { prototypeComponent, styledComponent } from '@presource/react';
-import { ResumeJaneDoeSoftwareEngineer } from '@common/profile';
+import { ResumeJaneDoeSoftwareEngineer } from '../profile/standard';
 import type {
     ResumeReference,
     ResumeSocialLink,
     StandardResumeProfile,
-} from '@common/profile';
+} from '../profile/standard';
 
 export type EditorialResumeProps = {
     profile: StandardResumeProfile;

@@ -1,6 +1,6 @@
 import React from 'react';
 import { cleanup, render, screen, within } from '@testing-library/react';
-import { ResumeJaneDoeSoftwareEngineer, StandardResumeProfile } from '@common/profile';
+import { ResumeJaneDoeSoftwareEngineer, StandardResumeProfile } from '../profile/standard';
 import { ClassicSerifResume, CompactMonoResume } from './index';
 
 const templates = [

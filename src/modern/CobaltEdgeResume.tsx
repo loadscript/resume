@@ -4,7 +4,7 @@ import Typography from '@mui/material/Typography';
 // Inline SVG glyphs (currentColor) from the workspace icon package
 import { PhoneIcon, MailIcon, MapPinIcon, GlobeIcon } from '@rightless/icons';
 import { prototypeComponent } from '@presource/react';
-import { ResumeJaneDoeSoftwareEngineer } from '@common/profile';
+import { ResumeJaneDoeSoftwareEngineer } from '../profile/standard';
 import { StandardResumeProps } from '../StandardResume';
 
 // ─── Theme Constants ──────────────────────────────────────────────────────────

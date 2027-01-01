@@ -11,7 +11,7 @@ import {
     ResumeReference,
     ResumeSkill,
     StandardResumeProfile
-} from '@common/profile';
+} from '../profile/standard';
 
 export type ClassicSerifResumeProps = {
     profile: StandardResumeProfile;

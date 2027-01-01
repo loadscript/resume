@@ -1,5 +1,5 @@
 import type React from 'react';
-import type { StandardResumeProfile } from '@common/profile';
+import type { StandardResumeProfile } from './profile/standard';
 import { StandardResume } from './StandardResume';
 import {
     CobaltEdgeResume,

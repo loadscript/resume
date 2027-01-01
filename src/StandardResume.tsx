@@ -4,7 +4,7 @@ import Chip from '@mui/material/Chip';
 // Inline SVG glyphs (currentColor) from the workspace icon package
 import { PhoneIcon, MailIcon } from '@rightless/icons';
 import { prototypeComponent, styledComponent } from '@presource/react';
-import { ResumeTinaRetails, StandardResumeProfile } from '@common/profile';
+import { ResumeTinaRetails, StandardResumeProfile } from './profile/standard';
 
 export type StandardResumeProps = {
     profile: StandardResumeProfile;

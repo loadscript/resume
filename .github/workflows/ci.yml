@@ -23,34 +23,18 @@ jobs:
               with:
                   node-version: 24
 
-            # @common/profile is workspace-only and is not published to npm.
-            # NQQT/noobscript is private, so this cross-repository checkout needs
-            # a PAT with read access; the default GITHUB_TOKEN only covers resume.
-            - name: Checkout noobscript profile sources
-              uses: actions/checkout@v5
-              with:
-                  repository: NQQT/noobscript
-                  path: .deps/noobscript
-                  fetch-depth: 1
-                  token: ${{ secrets.NOOBSCRIPT_PAT }}
-
-            - name: Link workspace-only profile dependency
-              run: npm pkg set 'dependencies.@common/profile=file:.deps/noobscript/common/profile'
-
-            - name: Setup Yarn 1
-              run: npm install --global yarn@1.22.22
-
+            # No lockfile is committed, so npm install rather than npm ci.
             - name: Install dependencies
-              run: yarn install --non-interactive
+              run: npm install
 
             - name: Typecheck
-              run: yarn typecheck
+              run: npm run typecheck
 
             - name: Test
-              run: yarn test
+              run: npm test
 
             - name: Build resume
-              run: yarn build
+              run: npm run build
 
             - name: Configure GitHub Pages
               if: github.ref == 'refs/heads/main'

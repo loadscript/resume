@@ -1,4 +1,4 @@
-import type { ResumeHobby, StandardResumeProfile } from '@common/profile';
+import type { ResumeHobby, StandardResumeProfile } from './standard';
 import { resolveHobbyIcon } from './icons';
 import type { ResumeHobbyJson, ResumeProfileJson } from './types';
 

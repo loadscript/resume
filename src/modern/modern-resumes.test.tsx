@@ -1,7 +1,7 @@
 import React from 'react';
 import { cleanup, render, screen } from '@testing-library/react';
-import { ResumeJaneDoeSoftwareEngineer } from '@common/profile';
-import type { StandardResumeProfile } from '@common/profile';
+import { ResumeJaneDoeSoftwareEngineer } from '../profile/standard';
+import type { StandardResumeProfile } from '../profile/standard';
 import { EditorialResume, TimelineResume } from './index';
 
 const templates = [
