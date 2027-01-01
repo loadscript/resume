@@ -24,12 +24,15 @@ jobs:
                   node-version: 24
 
             # @common/profile is workspace-only and is not published to npm.
+            # NQQT/noobscript is private, so this cross-repository checkout needs
+            # a PAT with read access; the default GITHUB_TOKEN only covers resume.
             - name: Checkout noobscript profile sources
               uses: actions/checkout@v5
               with:
                   repository: NQQT/noobscript
                   path: .deps/noobscript
                   fetch-depth: 1
+                  token: ${{ secrets.NOOBSCRIPT_PAT }}
 
             - name: Link workspace-only profile dependency
               run: npm pkg set 'dependencies.@common/profile=file:.deps/noobscript/common/profile'
